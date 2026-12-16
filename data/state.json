@@ -2,41 +2,41 @@
   "nifty50": {
     "zone": "BUY",
     "date": "2026-12-15",
-    "source": "niftyindices"
+    "source": "stale"
   },
   "niftynext50": {
     "zone": "BUY",
     "date": "2026-12-15",
-    "source": "niftyindices"
+    "source": "stale"
   },
   "nifty100": {
     "zone": "BUY",
     "date": "2026-12-15",
-    "source": "niftyindices"
+    "source": "stale"
   },
   "nifty500": {
     "zone": "BUY",
     "date": "2026-12-15",
-    "source": "niftyindices"
+    "source": "stale"
   },
   "midcap150": {
     "zone": "NEUTRAL",
     "date": "2026-12-15",
-    "source": "niftyindices"
+    "source": "stale"
   },
   "smallcap250": {
     "zone": "NEUTRAL",
     "date": "2026-12-15",
-    "source": "niftyindices"
+    "source": "stale"
   },
   "niftybank": {
     "zone": "BUY",
     "date": "2026-12-15",
-    "source": "niftyindices"
+    "source": "stale"
   },
   "niftyit": {
     "zone": "NEUTRAL",
     "date": "2026-12-15",
-    "source": "niftyindices"
+    "source": "stale"
   }
 }
