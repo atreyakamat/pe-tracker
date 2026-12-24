@@ -145,15 +145,15 @@ python -m tracker.run publish                     # rebuild derived JSON, no net
 5. **Midcap 150 and Smallcap 250 PE are distorted** by earnings collapses. The outlier rule handles the worst of it, but their PE history is the least reliable of the eight.
 6. **The backtest is in-sample and covers one market regime** (section 4). It excludes dividends, brokerage and tax.
 7. **The hot ranking is momentum only.** A high rank means the market is buying it, not that it is cheap. The "on sale" list can contain stocks that fell for a real reason.
-8. **Stale documentation in `README.md`:** the intro still says "send one Telegram digest" (alerts now go to a GitHub issue and optionally Telegram), and the planner section quotes a backtest edge of "about 1 point a year" that has since moved.
+8. **Backtest figure in `README.md`:** the planner section quotes an edge of "about 1 point a year" that has since moved. (The Telegram wording was fixed on 2026-12-24.)
 9. **Workflow maintenance:** run logs warn that `actions/checkout@v4` and `actions/setup-python@v5` run on the deprecated Node 20 and are being forced onto Node 24. Bump them to current major versions at some point.
-10. **Privacy:** the repo is public. `planner.py` and `data/planner.json` contain the monthly SIP amount. Nothing from the My money page is in the repo (browser storage only). If the SIP amount should not be public, make the repo private (Netlify can still deploy from a private repo) or move the amount to a config the dashboard reads locally.
+10. **Privacy:** the repo is public, so keep personal amounts out of committed files. Nothing from the My money page is in the repo (browser storage only). If anything committed here should not be public, make the repo private; Netlify can still deploy from a private repo.
 
 ## 10. Suggested next steps, in order
 
 1. **Fix the alert noise.** Options: (a) alert only on a zone change or tier change, not every day; (b) keep one rolling issue and add a comment per day; (c) close the previous day's issue when opening a new one. Option (a) matches how the planner alert already works. Then close the 27 old issues.
 2. **Retry on 403.** A short retry with a pause in `fetch.py`, plus one fallback attempt later in the run, would turn most outages like 2026-12-16 into non-events.
-3. **Refresh the README** (item 8 above) and point it at this file.
+3. **Refresh the backtest figure in the README** (item 8 above).
 4. **Bump the GitHub Actions versions** (item 9 above).
 5. **Decide the repo's privacy** (item 10 above).
 6. **Optional features, only if wanted:** Sensex (no stable PE-history source exists; it overlaps Nifty 50 heavily); a mutual-fund view that tracks SIP-style purchases; per-stock valuation, which needs a paid or scraped fundamentals source. Intraday signals were deliberately not built: they need paid real-time data, and most retail intraday trading loses money after costs.
