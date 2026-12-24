@@ -4,7 +4,7 @@
 
 Tells you when Indian equity indices are cheap vs their own history, and how they compare, for SIP top-ups.
 
-- **Daily job** (GitHub Actions, weekdays 18:00 IST): fetch PE/PB/yield for every index, compare to the last 10 years, send one Telegram digest.
+- **Daily job** (GitHub Actions, weekdays 18:00 IST): fetch PE/PB/yield for every index, compare to the last 10 years, alert by GitHub issue (Telegram optional).
 - **Dashboard** (Next.js, static, Netlify): per-index PE chart with buy/expensive bands, distance-from-median, distribution, data table; plus a **Compare** page (ranking, relative valuation, correlation, plain-language read-out).
 
 ## Indices
@@ -42,10 +42,10 @@ One digest message (not one per index) when: any index changes zone, a core inde
 
 ## Setup
 
-1. Create a bot with @BotFather, send it a message, and find your chat id (`https://api.telegram.org/bot<TOKEN>/getUpdates`).
-2. In the GitHub repo: Settings → Secrets and variables → Actions → add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
-3. Actions → "Daily PE check" → Run workflow with **backfill** ticked (loads ~12 years of history), and **always_notify** ticked to test Telegram.
-4. Netlify: new site from this repo. `netlify.toml` already sets base `dashboard`, build `npm run build`, publish `out`. Each daily data commit triggers a rebuild.
+1. Actions → "Daily PE check" → Run workflow with **backfill** ticked (loads ~12 years of history), and **always_notify** ticked to test alerts. Alerts open a GitHub issue labelled `market-alert`, so no secrets are needed.
+2. Netlify: new site from this repo. `netlify.toml` already sets base `dashboard`, build `npm run build`, publish `out`. Each daily data commit triggers a rebuild.
+
+To also get alerts on Telegram (optional): create a bot with @BotFather, send it a message, find your chat id (`https://api.telegram.org/bot<TOKEN>/getUpdates`), then add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` under Settings → Secrets and variables → Actions.
 
 ## Local
 
