@@ -1,5 +1,7 @@
 # pe-tracker
 
+> New here or picking this up later? Read [HANDOVER.md](HANDOVER.md): what was built, how it runs, known issues and next steps.
+
 Tells you when Indian equity indices are cheap vs their own history, and how they compare, for SIP top-ups.
 
 - **Daily job** (GitHub Actions, weekdays 18:00 IST): fetch PE/PB/yield for every index, compare to the last 10 years, alert by GitHub issue (Telegram optional).
